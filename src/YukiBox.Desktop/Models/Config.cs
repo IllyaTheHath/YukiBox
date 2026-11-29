@@ -32,15 +32,15 @@ public class Config_AudioEnhancement
         set => LocalSettingHelper.Set(value);
     }
 
-    public bool WheelVolumeAdjustEnable
-    {
-        get => LocalSettingHelper.Get(true);
-        set => LocalSettingHelper.Set(value);
-    }
-
     public int WheelVolumeStep
     {
         get => LocalSettingHelper.Get(2);
+        set => LocalSettingHelper.Set(value);
+    }
+
+    public bool WheelVolumeReverse
+    {
+        get => LocalSettingHelper.Get<bool>();
         set => LocalSettingHelper.Set(value);
     }
 
@@ -56,15 +56,17 @@ public class Config_AudioEnhancement
         set => LocalSettingHelper.Set(value);
     }
 
-    public bool WheelVolumeReverse
+    // Older versions controlled middle-click mute with WheelVolumeEnable, so inherit it until set
+    public bool MiddleClickMuteEnable
     {
-        get => LocalSettingHelper.Get<bool>();
+        get => LocalSettingHelper.Get(WheelVolumeEnable);
         set => LocalSettingHelper.Set(value);
     }
 
-    public bool WheelVolumeMiddleClickMuteEnable
+    public Config_AudioEnhancement()
     {
-        get => LocalSettingHelper.Get(true);
-        set => LocalSettingHelper.Set(value);
+        // Store the inherited value once, so turning wheel volume off later does not also turn this off
+        bool middleClickMuteEnable = MiddleClickMuteEnable;
+        MiddleClickMuteEnable = middleClickMuteEnable;
     }
 }

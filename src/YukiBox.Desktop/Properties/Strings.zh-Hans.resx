@@ -204,12 +204,6 @@
   <data name="System.Setting.Restore" xml:space="preserve">
     <value>将所有设置恢复为默认值</value>
   </data>
-  <data name="AudioEnhancement.Taskbar" xml:space="preserve">
-    <value>任务栏</value>
-  </data>
-  <data name="AudioEnhancement.Taskbar.WheelVolume.Desc" xml:space="preserve">
-    <value>鼠标指针悬停在任务栏上时，使用滚轮控制音量</value>
-  </data>
   <data name="System.Setting.General" xml:space="preserve">
     <value>通用</value>
   </data>
@@ -219,43 +213,46 @@
   <data name="System.Setting.AppExit" xml:space="preserve">
     <value>退出 YukiBox</value>
   </data>
-  <data name="AudioEnhancement.Taskbar.WheelVolume" xml:space="preserve">
-    <value>滚轮音量调节</value>
+  <data name="AudioEnhancement.WheelVolume" xml:space="preserve">
+    <value>滚轮调节音量</value>
   </data>
-  <data name="AudioEnhancement.Taskbar.WheelVolume.Adjust" xml:space="preserve">
-    <value>滚动滚轮调节音量</value>
+  <data name="AudioEnhancement.WheelVolume.Enable" xml:space="preserve">
+    <value>启用滚轮调节音量</value>
   </data>
-  <data name="AudioEnhancement.Taskbar.WheelVolume.MiddleClickMute" xml:space="preserve">
-    <value>单击中键静音</value>
+  <data name="AudioEnhancement.WheelVolume.Enable.Desc" xml:space="preserve">
+    <value>鼠标指针悬停在任务栏上时，使用滚轮调节音量。任务栏上的滚轮操作将由本工具处理，其他任务栏工具的滚轮功能可能失效</value>
   </data>
-  <data name="AudioEnhancement.Taskbar.WheelVolume.Reverse" xml:space="preserve">
-    <value>反转滚动方向</value>
-  </data>
-  <data name="AudioEnhancement.Taskbar.WheelVolume.Reverse.Desc" xml:space="preserve">
-    <value>向下滚动时增大音量</value>
-  </data>
-  <data name="AudioEnhancement.Taskbar.WheelVolume.Adjust.Desc" xml:space="preserve">
-    <value>任务栏上的滚轮操作将由本工具处理，其他任务栏工具的滚轮功能可能失效</value>
-  </data>
-  <data name="AudioEnhancement.Taskbar.WheelVolume.MiddleClickMute.Desc" xml:space="preserve">
-    <value>在任务栏按钮上单击中键将不再打开新窗口</value>
-  </data>
-  <data name="AudioEnhancement.Taskbar.WheelVolume.Step" xml:space="preserve">
+  <data name="AudioEnhancement.WheelVolume.Step" xml:space="preserve">
     <value>每格调节量</value>
   </data>
-  <data name="AudioEnhancement.Taskbar.WheelVolume.Step.Desc" xml:space="preserve">
+  <data name="AudioEnhancement.WheelVolume.Step.Desc" xml:space="preserve">
     <value>滚轮每滚动一格调节的音量</value>
   </data>
-  <data name="AudioEnhancement.Taskbar.WheelVolume.ShiftMultiplier" xml:space="preserve">
-    <value>Shift 加速倍数</value>
+  <data name="AudioEnhancement.WheelVolume.Reverse" xml:space="preserve">
+    <value>反转滚动方向</value>
   </data>
-  <data name="AudioEnhancement.Taskbar.WheelVolume.ShiftMultiplier.Desc" xml:space="preserve">
-    <value>按住 Shift 时，每格调节量乘以此倍数</value>
+  <data name="AudioEnhancement.WheelVolume.Reverse.Desc" xml:space="preserve">
+    <value>向下滚动时增大音量</value>
   </data>
-  <data name="AudioEnhancement.Taskbar.WheelVolume.Modifier" xml:space="preserve">
+  <data name="AudioEnhancement.WheelVolume.Modifier" xml:space="preserve">
     <value>修饰键调速</value>
   </data>
-  <data name="AudioEnhancement.Taskbar.WheelVolume.Modifier.Desc" xml:space="preserve">
+  <data name="AudioEnhancement.WheelVolume.Modifier.Desc" xml:space="preserve">
     <value>按住 Ctrl 时使用最小调节量，按住 Shift 时加速</value>
+  </data>
+  <data name="AudioEnhancement.WheelVolume.ShiftMultiplier" xml:space="preserve">
+    <value>Shift 加速倍数</value>
+  </data>
+  <data name="AudioEnhancement.WheelVolume.ShiftMultiplier.Desc" xml:space="preserve">
+    <value>按住 Shift 时，每格调节量乘以此倍数</value>
+  </data>
+  <data name="AudioEnhancement.MiddleClickMute" xml:space="preserve">
+    <value>中键静音</value>
+  </data>
+  <data name="AudioEnhancement.MiddleClickMute.Enable" xml:space="preserve">
+    <value>启用中键静音</value>
+  </data>
+  <data name="AudioEnhancement.MiddleClickMute.Enable.Desc" xml:space="preserve">
+    <value>在任务栏上单击中键切换静音，任务栏按钮将不再打开新窗口</value>
   </data>
 </root>

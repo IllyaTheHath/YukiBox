@@ -204,12 +204,6 @@
   <data name="System.Setting.Restore" xml:space="preserve">
     <value>Reset all settings to default</value>
   </data>
-  <data name="AudioEnhancement.Taskbar" xml:space="preserve">
-    <value>Taskbar</value>
-  </data>
-  <data name="AudioEnhancement.Taskbar.WheelVolume.Desc" xml:space="preserve">
-    <value>Control the volume with the mouse wheel while the pointer is over the taskbar</value>
-  </data>
   <data name="System.Setting.General" xml:space="preserve">
     <value>General</value>
   </data>
@@ -219,43 +213,46 @@
   <data name="System.Setting.AppExit" xml:space="preserve">
     <value>Exit YukiBox</value>
   </data>
-  <data name="AudioEnhancement.Taskbar.WheelVolume" xml:space="preserve">
+  <data name="AudioEnhancement.WheelVolume" xml:space="preserve">
     <value>Wheel volume control</value>
   </data>
-  <data name="AudioEnhancement.Taskbar.WheelVolume.Adjust" xml:space="preserve">
-    <value>Scroll to adjust volume</value>
+  <data name="AudioEnhancement.WheelVolume.Enable" xml:space="preserve">
+    <value>Enable wheel volume control</value>
   </data>
-  <data name="AudioEnhancement.Taskbar.WheelVolume.MiddleClickMute" xml:space="preserve">
-    <value>Middle-click to mute</value>
+  <data name="AudioEnhancement.WheelVolume.Enable.Desc" xml:space="preserve">
+    <value>Use the mouse wheel to adjust the volume while the pointer is over the taskbar. Scrolling over the taskbar is handled by this app and may stop other taskbar tools' wheel features from working</value>
   </data>
-  <data name="AudioEnhancement.Taskbar.WheelVolume.Reverse" xml:space="preserve">
-    <value>Reverse scroll direction</value>
-  </data>
-  <data name="AudioEnhancement.Taskbar.WheelVolume.Reverse.Desc" xml:space="preserve">
-    <value>Scroll down to turn the volume up</value>
-  </data>
-  <data name="AudioEnhancement.Taskbar.WheelVolume.Adjust.Desc" xml:space="preserve">
-    <value>Scrolling over the taskbar is handled by this app and may stop other taskbar tools' wheel features from working</value>
-  </data>
-  <data name="AudioEnhancement.Taskbar.WheelVolume.MiddleClickMute.Desc" xml:space="preserve">
-    <value>Middle-clicking a taskbar button no longer opens a new window</value>
-  </data>
-  <data name="AudioEnhancement.Taskbar.WheelVolume.Step" xml:space="preserve">
+  <data name="AudioEnhancement.WheelVolume.Step" xml:space="preserve">
     <value>Volume step per notch</value>
   </data>
-  <data name="AudioEnhancement.Taskbar.WheelVolume.Step.Desc" xml:space="preserve">
+  <data name="AudioEnhancement.WheelVolume.Step.Desc" xml:space="preserve">
     <value>Volume change for each scroll notch</value>
   </data>
-  <data name="AudioEnhancement.Taskbar.WheelVolume.ShiftMultiplier" xml:space="preserve">
-    <value>Shift speed multiplier</value>
+  <data name="AudioEnhancement.WheelVolume.Reverse" xml:space="preserve">
+    <value>Reverse scroll direction</value>
   </data>
-  <data name="AudioEnhancement.Taskbar.WheelVolume.ShiftMultiplier.Desc" xml:space="preserve">
-    <value>Multiplies the volume step while Shift is held</value>
+  <data name="AudioEnhancement.WheelVolume.Reverse.Desc" xml:space="preserve">
+    <value>Scroll down to turn the volume up</value>
   </data>
-  <data name="AudioEnhancement.Taskbar.WheelVolume.Modifier" xml:space="preserve">
+  <data name="AudioEnhancement.WheelVolume.Modifier" xml:space="preserve">
     <value>Modifier key speed control</value>
   </data>
-  <data name="AudioEnhancement.Taskbar.WheelVolume.Modifier.Desc" xml:space="preserve">
+  <data name="AudioEnhancement.WheelVolume.Modifier.Desc" xml:space="preserve">
     <value>Hold Ctrl for the smallest step, hold Shift to speed up</value>
+  </data>
+  <data name="AudioEnhancement.WheelVolume.ShiftMultiplier" xml:space="preserve">
+    <value>Shift speed multiplier</value>
+  </data>
+  <data name="AudioEnhancement.WheelVolume.ShiftMultiplier.Desc" xml:space="preserve">
+    <value>Multiplies the volume step while Shift is held</value>
+  </data>
+  <data name="AudioEnhancement.MiddleClickMute" xml:space="preserve">
+    <value>Middle-click mute</value>
+  </data>
+  <data name="AudioEnhancement.MiddleClickMute.Enable" xml:space="preserve">
+    <value>Enable middle-click mute</value>
+  </data>
+  <data name="AudioEnhancement.MiddleClickMute.Enable.Desc" xml:space="preserve">
+    <value>Middle-click the taskbar to toggle mute. Middle-clicking a taskbar button no longer opens a new window</value>
   </data>
 </root>

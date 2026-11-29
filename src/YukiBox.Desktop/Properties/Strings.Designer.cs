@@ -61,119 +61,128 @@ namespace YukiBox.Desktop.Properties {
         }
         
         /// <summary>
-        ///   查找类似 Scroll to adjust volume 的本地化字符串。
+        ///   查找类似 Middle-click mute 的本地化字符串。
         /// </summary>
-        public static string AudioEnhancement_Taskbar_WheelVolume_Adjust {
+        public static string AudioEnhancement_MiddleClickMute {
             get {
-                return ResourceManager.GetString("AudioEnhancement.Taskbar.WheelVolume.Adjust", resourceCulture);
+                return ResourceManager.GetString("AudioEnhancement.MiddleClickMute", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   查找类似 Scrolling over the taskbar is handled by this app and may stop other taskbar tools' wheel features from working 的本地化字符串。
+        ///   查找类似 Enable middle-click mute 的本地化字符串。
         /// </summary>
-        public static string AudioEnhancement_Taskbar_WheelVolume_Adjust_Desc {
+        public static string AudioEnhancement_MiddleClickMute_Enable {
             get {
-                return ResourceManager.GetString("AudioEnhancement.Taskbar.WheelVolume.Adjust.Desc", resourceCulture);
+                return ResourceManager.GetString("AudioEnhancement.MiddleClickMute.Enable", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   查找类似 Control the volume with the mouse wheel while the pointer is over the taskbar 的本地化字符串。
+        ///   查找类似 Middle-click the taskbar to toggle mute. Middle-clicking a taskbar button no longer opens a new window 的本地化字符串。
         /// </summary>
-        public static string AudioEnhancement_Taskbar_WheelVolume_Desc {
+        public static string AudioEnhancement_MiddleClickMute_Enable_Desc {
             get {
-                return ResourceManager.GetString("AudioEnhancement.Taskbar.WheelVolume.Desc", resourceCulture);
+                return ResourceManager.GetString("AudioEnhancement.MiddleClickMute.Enable.Desc", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   查找类似 Middle-click to mute 的本地化字符串。
+        ///   查找类似 Wheel volume control 的本地化字符串。
         /// </summary>
-        public static string AudioEnhancement_Taskbar_WheelVolume_MiddleClickMute {
+        public static string AudioEnhancement_WheelVolume {
             get {
-                return ResourceManager.GetString("AudioEnhancement.Taskbar.WheelVolume.MiddleClickMute", resourceCulture);
+                return ResourceManager.GetString("AudioEnhancement.WheelVolume", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   查找类似 Middle-clicking a taskbar button no longer opens a new window 的本地化字符串。
+        ///   查找类似 Enable wheel volume control 的本地化字符串。
         /// </summary>
-        public static string AudioEnhancement_Taskbar_WheelVolume_MiddleClickMute_Desc {
+        public static string AudioEnhancement_WheelVolume_Enable {
             get {
-                return ResourceManager.GetString("AudioEnhancement.Taskbar.WheelVolume.MiddleClickMute.Desc", resourceCulture);
+                return ResourceManager.GetString("AudioEnhancement.WheelVolume.Enable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Use the mouse wheel to adjust the volume while the pointer is over the taskbar. Scrolling over the taskbar is handled by this app and may stop other taskbar tools' wheel features from working 的本地化字符串。
+        /// </summary>
+        public static string AudioEnhancement_WheelVolume_Enable_Desc {
+            get {
+                return ResourceManager.GetString("AudioEnhancement.WheelVolume.Enable.Desc", resourceCulture);
             }
         }
         
         /// <summary>
         ///   查找类似 Modifier key speed control 的本地化字符串。
         /// </summary>
-        public static string AudioEnhancement_Taskbar_WheelVolume_Modifier {
+        public static string AudioEnhancement_WheelVolume_Modifier {
             get {
-                return ResourceManager.GetString("AudioEnhancement.Taskbar.WheelVolume.Modifier", resourceCulture);
+                return ResourceManager.GetString("AudioEnhancement.WheelVolume.Modifier", resourceCulture);
             }
         }
         
         /// <summary>
         ///   查找类似 Hold Ctrl for the smallest step, hold Shift to speed up 的本地化字符串。
         /// </summary>
-        public static string AudioEnhancement_Taskbar_WheelVolume_Modifier_Desc {
+        public static string AudioEnhancement_WheelVolume_Modifier_Desc {
             get {
-                return ResourceManager.GetString("AudioEnhancement.Taskbar.WheelVolume.Modifier.Desc", resourceCulture);
+                return ResourceManager.GetString("AudioEnhancement.WheelVolume.Modifier.Desc", resourceCulture);
             }
         }
         
         /// <summary>
         ///   查找类似 Reverse scroll direction 的本地化字符串。
         /// </summary>
-        public static string AudioEnhancement_Taskbar_WheelVolume_Reverse {
+        public static string AudioEnhancement_WheelVolume_Reverse {
             get {
-                return ResourceManager.GetString("AudioEnhancement.Taskbar.WheelVolume.Reverse", resourceCulture);
+                return ResourceManager.GetString("AudioEnhancement.WheelVolume.Reverse", resourceCulture);
             }
         }
         
         /// <summary>
         ///   查找类似 Scroll down to turn the volume up 的本地化字符串。
         /// </summary>
-        public static string AudioEnhancement_Taskbar_WheelVolume_Reverse_Desc {
+        public static string AudioEnhancement_WheelVolume_Reverse_Desc {
             get {
-                return ResourceManager.GetString("AudioEnhancement.Taskbar.WheelVolume.Reverse.Desc", resourceCulture);
+                return ResourceManager.GetString("AudioEnhancement.WheelVolume.Reverse.Desc", resourceCulture);
             }
         }
         
         /// <summary>
         ///   查找类似 Shift speed multiplier 的本地化字符串。
         /// </summary>
-        public static string AudioEnhancement_Taskbar_WheelVolume_ShiftMultiplier {
+        public static string AudioEnhancement_WheelVolume_ShiftMultiplier {
             get {
-                return ResourceManager.GetString("AudioEnhancement.Taskbar.WheelVolume.ShiftMultiplier", resourceCulture);
+                return ResourceManager.GetString("AudioEnhancement.WheelVolume.ShiftMultiplier", resourceCulture);
             }
         }
         
         /// <summary>
         ///   查找类似 Multiplies the volume step while Shift is held 的本地化字符串。
         /// </summary>
-        public static string AudioEnhancement_Taskbar_WheelVolume_ShiftMultiplier_Desc {
+        public static string AudioEnhancement_WheelVolume_ShiftMultiplier_Desc {
             get {
-                return ResourceManager.GetString("AudioEnhancement.Taskbar.WheelVolume.ShiftMultiplier.Desc", resourceCulture);
+                return ResourceManager.GetString("AudioEnhancement.WheelVolume.ShiftMultiplier.Desc", resourceCulture);
             }
         }
         
         /// <summary>
         ///   查找类似 Volume step per notch 的本地化字符串。
         /// </summary>
-        public static string AudioEnhancement_Taskbar_WheelVolume_Step {
+        public static string AudioEnhancement_WheelVolume_Step {
             get {
-                return ResourceManager.GetString("AudioEnhancement.Taskbar.WheelVolume.Step", resourceCulture);
+                return ResourceManager.GetString("AudioEnhancement.WheelVolume.Step", resourceCulture);
             }
         }
         
         /// <summary>
         ///   查找类似 Volume change for each scroll notch 的本地化字符串。
         /// </summary>
-        public static string AudioEnhancement_Taskbar_WheelVolume_Step_Desc {
+        public static string AudioEnhancement_WheelVolume_Step_Desc {
             get {
-                return ResourceManager.GetString("AudioEnhancement.Taskbar.WheelVolume.Step.Desc", resourceCulture);
+                return ResourceManager.GetString("AudioEnhancement.WheelVolume.Step.Desc", resourceCulture);
             }
         }
         

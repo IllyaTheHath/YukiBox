@@ -15,31 +15,11 @@ public class AudioEnhancementViewModel : ViewModelBase
             if (SetProperty(ref _enableWheelVolume, value))
             {
                 ConfigHelper.CurrentConfig.AudioEnhancement.WheelVolumeEnable = value;
-                HooksHelper.Instance.WheelVolumeHookHelper.IsEnabled = value;
-                OnPropertyChanged(nameof(IsWheelVolumeAdjustAvailable));
+                HooksHelper.Instance.WheelVolumeHookHelper.IsWheelVolumeEnabled = value;
                 OnPropertyChanged(nameof(IsWheelVolumeModifierAvailable));
             }
         }
     }
-
-    private bool _enableWheelVolumeAdjust;
-
-    public bool EnableWheelVolumeAdjust
-    {
-        get => _enableWheelVolumeAdjust;
-        set
-        {
-            if (SetProperty(ref _enableWheelVolumeAdjust, value))
-            {
-                ConfigHelper.CurrentConfig.AudioEnhancement.WheelVolumeAdjustEnable = value;
-                HooksHelper.Instance.WheelVolumeHookHelper.IsAdjustEnabled = value;
-                OnPropertyChanged(nameof(IsWheelVolumeAdjustAvailable));
-                OnPropertyChanged(nameof(IsWheelVolumeModifierAvailable));
-            }
-        }
-    }
-
-    public bool IsWheelVolumeAdjustAvailable => EnableWheelVolume && EnableWheelVolumeAdjust;
 
     private double _wheelVolumeStep;
 
@@ -53,6 +33,21 @@ public class AudioEnhancementViewModel : ViewModelBase
                 int step = (int)value;
                 ConfigHelper.CurrentConfig.AudioEnhancement.WheelVolumeStep = step;
                 HooksHelper.Instance.WheelVolumeHookHelper.VolumeStep = step;
+            }
+        }
+    }
+
+    private bool _reverseWheelVolume;
+
+    public bool ReverseWheelVolume
+    {
+        get => _reverseWheelVolume;
+        set
+        {
+            if (SetProperty(ref _reverseWheelVolume, value))
+            {
+                ConfigHelper.CurrentConfig.AudioEnhancement.WheelVolumeReverse = value;
+                HooksHelper.Instance.WheelVolumeHookHelper.IsReversed = value;
             }
         }
     }
@@ -73,7 +68,7 @@ public class AudioEnhancementViewModel : ViewModelBase
         }
     }
 
-    public bool IsWheelVolumeModifierAvailable => IsWheelVolumeAdjustAvailable && EnableWheelVolumeModifier;
+    public bool IsWheelVolumeModifierAvailable => EnableWheelVolume && EnableWheelVolumeModifier;
 
     private double _wheelVolumeShiftMultiplier;
 
@@ -91,31 +86,16 @@ public class AudioEnhancementViewModel : ViewModelBase
         }
     }
 
-    private bool _reverseWheelVolume;
+    private bool _enableMiddleClickMute;
 
-    public bool ReverseWheelVolume
+    public bool EnableMiddleClickMute
     {
-        get => _reverseWheelVolume;
+        get => _enableMiddleClickMute;
         set
         {
-            if (SetProperty(ref _reverseWheelVolume, value))
+            if (SetProperty(ref _enableMiddleClickMute, value))
             {
-                ConfigHelper.CurrentConfig.AudioEnhancement.WheelVolumeReverse = value;
-                HooksHelper.Instance.WheelVolumeHookHelper.IsReversed = value;
-            }
-        }
-    }
-
-    private bool _enableWheelVolumeMiddleClickMute;
-
-    public bool EnableWheelVolumeMiddleClickMute
-    {
-        get => _enableWheelVolumeMiddleClickMute;
-        set
-        {
-            if (SetProperty(ref _enableWheelVolumeMiddleClickMute, value))
-            {
-                ConfigHelper.CurrentConfig.AudioEnhancement.WheelVolumeMiddleClickMuteEnable = value;
+                ConfigHelper.CurrentConfig.AudioEnhancement.MiddleClickMuteEnable = value;
                 HooksHelper.Instance.WheelVolumeHookHelper.IsMiddleClickMuteEnabled = value;
             }
         }
@@ -124,11 +104,10 @@ public class AudioEnhancementViewModel : ViewModelBase
     public AudioEnhancementViewModel()
     {
         _enableWheelVolume = ConfigHelper.CurrentConfig.AudioEnhancement.WheelVolumeEnable;
-        _enableWheelVolumeAdjust = ConfigHelper.CurrentConfig.AudioEnhancement.WheelVolumeAdjustEnable;
         _wheelVolumeStep = ConfigHelper.CurrentConfig.AudioEnhancement.WheelVolumeStep;
+        _reverseWheelVolume = ConfigHelper.CurrentConfig.AudioEnhancement.WheelVolumeReverse;
         _enableWheelVolumeModifier = ConfigHelper.CurrentConfig.AudioEnhancement.WheelVolumeModifierEnable;
         _wheelVolumeShiftMultiplier = ConfigHelper.CurrentConfig.AudioEnhancement.WheelVolumeShiftMultiplier;
-        _reverseWheelVolume = ConfigHelper.CurrentConfig.AudioEnhancement.WheelVolumeReverse;
-        _enableWheelVolumeMiddleClickMute = ConfigHelper.CurrentConfig.AudioEnhancement.WheelVolumeMiddleClickMuteEnable;
+        _enableMiddleClickMute = ConfigHelper.CurrentConfig.AudioEnhancement.MiddleClickMuteEnable;
     }
 }

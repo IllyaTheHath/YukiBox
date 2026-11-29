@@ -6,6 +6,7 @@
   xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
   xmlns:helpers="using:YukiBox.Desktop.Helpers"
   xmlns:local="using:YukiBox.Desktop.Views"
+  xmlns:m="using:YukiBox.Desktop.Models"
   xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
   xmlns:vm="using:YukiBox.Desktop.ViewModels"
   d:DataContext="{d:DesignInstance Type=vm:AudioEnhancementViewModel}"
@@ -16,61 +17,61 @@
   <c:SettingsPageControl>
     <c:SettingsPageControl.ModuleContent>
       <StackPanel>
-        <c:SettingsGroup Margin="0,-20,0,0" Header="{helpers:I18N Code='AudioEnhancement.Taskbar'}">
-          <c:SettingExpander>
+        <c:SettingsGroup Margin="0,-20,0,0" Header="{helpers:I18N Code='AudioEnhancement.WheelVolume'}">
+          <c:Setting
+            Description="{helpers:I18N Code='AudioEnhancement.WheelVolume.Enable.Desc'}"
+            Header="{helpers:I18N Code='AudioEnhancement.WheelVolume.Enable'}"
+            Icon="{x:Bind m:FontIconSymbol.Mouse}">
+            <c:Setting.ActionContent>
+              <ToggleSwitch
+                FontSize="14"
+                IsOn="{x:Bind ViewModel.EnableWheelVolume, Mode=TwoWay}"
+                OffContent="{helpers:I18N Code='ToggleButton.Off'}"
+                OnContent="{helpers:I18N Code='ToggleButton.On'}" />
+            </c:Setting.ActionContent>
+          </c:Setting>
+          <c:Setting
+            Description="{helpers:I18N Code='AudioEnhancement.WheelVolume.Step.Desc'}"
+            Header="{helpers:I18N Code='AudioEnhancement.WheelVolume.Step'}"
+            Icon="{x:Bind m:FontIconSymbol.Volume}"
+            IsEnabled="{x:Bind ViewModel.EnableWheelVolume, Mode=OneWay}">
+            <c:Setting.ActionContent>
+              <StackPanel Orientation="Horizontal" Spacing="12">
+                <Slider
+                  Width="160"
+                  VerticalAlignment="Center"
+                  AutomationProperties.Name="{helpers:I18N Code='AudioEnhancement.WheelVolume.Step'}"
+                  IsThumbToolTipEnabled="False"
+                  Maximum="10"
+                  Minimum="2"
+                  SnapsTo="StepValues"
+                  StepFrequency="2"
+                  Value="{x:Bind ViewModel.WheelVolumeStep, Mode=TwoWay}" />
+                <TextBlock MinWidth="32" VerticalAlignment="Center">
+                  <Run Text="{x:Bind ViewModel.WheelVolumeStep, Mode=OneWay}" /><Run Text="%" />
+                </TextBlock>
+              </StackPanel>
+            </c:Setting.ActionContent>
+          </c:Setting>
+          <c:Setting
+            Description="{helpers:I18N Code='AudioEnhancement.WheelVolume.Reverse.Desc'}"
+            Header="{helpers:I18N Code='AudioEnhancement.WheelVolume.Reverse'}"
+            Icon="{x:Bind m:FontIconSymbol.Sort}"
+            IsEnabled="{x:Bind ViewModel.EnableWheelVolume, Mode=OneWay}">
+            <c:Setting.ActionContent>
+              <ToggleSwitch
+                FontSize="14"
+                IsOn="{x:Bind ViewModel.ReverseWheelVolume, Mode=TwoWay}"
+                OffContent="{helpers:I18N Code='ToggleButton.Off'}"
+                OnContent="{helpers:I18N Code='ToggleButton.On'}" />
+            </c:Setting.ActionContent>
+          </c:Setting>
+          <c:SettingExpander IsEnabled="{x:Bind ViewModel.EnableWheelVolume, Mode=OneWay}">
             <c:SettingExpander.Header>
-              <c:Setting Description="{helpers:I18N Code='AudioEnhancement.Taskbar.WheelVolume.Desc'}" Header="{helpers:I18N Code='AudioEnhancement.Taskbar.WheelVolume'}">
-                <c:Setting.ActionContent>
-                  <ToggleSwitch
-                    FontSize="14"
-                    IsOn="{x:Bind ViewModel.EnableWheelVolume, Mode=TwoWay}"
-                    OffContent="{helpers:I18N Code='ToggleButton.Off'}"
-                    OnContent="{helpers:I18N Code='ToggleButton.On'}" />
-                </c:Setting.ActionContent>
-              </c:Setting>
-            </c:SettingExpander.Header>
-            <StackPanel>
               <c:Setting
-                Description="{helpers:I18N Code='AudioEnhancement.Taskbar.WheelVolume.Adjust.Desc'}"
-                Header="{helpers:I18N Code='AudioEnhancement.Taskbar.WheelVolume.Adjust'}"
-                IsEnabled="{x:Bind ViewModel.EnableWheelVolume, Mode=OneWay}"
-                Style="{StaticResource ExpanderContentSettingStyle}">
-                <c:Setting.ActionContent>
-                  <ToggleSwitch
-                    FontSize="14"
-                    IsOn="{x:Bind ViewModel.EnableWheelVolumeAdjust, Mode=TwoWay}"
-                    OffContent="{helpers:I18N Code='ToggleButton.Off'}"
-                    OnContent="{helpers:I18N Code='ToggleButton.On'}" />
-                </c:Setting.ActionContent>
-              </c:Setting>
-              <c:Setting
-                Description="{helpers:I18N Code='AudioEnhancement.Taskbar.WheelVolume.Step.Desc'}"
-                Header="{helpers:I18N Code='AudioEnhancement.Taskbar.WheelVolume.Step'}"
-                IsEnabled="{x:Bind ViewModel.IsWheelVolumeAdjustAvailable, Mode=OneWay}"
-                Style="{StaticResource ExpanderContentSettingStyle}">
-                <c:Setting.ActionContent>
-                  <StackPanel Orientation="Horizontal" Spacing="12">
-                    <Slider
-                      Width="160"
-                      VerticalAlignment="Center"
-                      AutomationProperties.Name="{helpers:I18N Code='AudioEnhancement.Taskbar.WheelVolume.Step'}"
-                      IsThumbToolTipEnabled="False"
-                      Maximum="10"
-                      Minimum="2"
-                      SnapsTo="StepValues"
-                      StepFrequency="2"
-                      Value="{x:Bind ViewModel.WheelVolumeStep, Mode=TwoWay}" />
-                    <TextBlock MinWidth="32" VerticalAlignment="Center">
-                      <Run Text="{x:Bind ViewModel.WheelVolumeStep, Mode=OneWay}" /><Run Text="%" />
-                    </TextBlock>
-                  </StackPanel>
-                </c:Setting.ActionContent>
-              </c:Setting>
-              <c:Setting
-                Description="{helpers:I18N Code='AudioEnhancement.Taskbar.WheelVolume.Modifier.Desc'}"
-                Header="{helpers:I18N Code='AudioEnhancement.Taskbar.WheelVolume.Modifier'}"
-                IsEnabled="{x:Bind ViewModel.IsWheelVolumeAdjustAvailable, Mode=OneWay}"
-                Style="{StaticResource ExpanderContentSettingStyle}">
+                Description="{helpers:I18N Code='AudioEnhancement.WheelVolume.Modifier.Desc'}"
+                Header="{helpers:I18N Code='AudioEnhancement.WheelVolume.Modifier'}"
+                Icon="{x:Bind m:FontIconSymbol.KeyboardClassic}">
                 <c:Setting.ActionContent>
                   <ToggleSwitch
                     FontSize="14"
@@ -79,9 +80,11 @@
                     OnContent="{helpers:I18N Code='ToggleButton.On'}" />
                 </c:Setting.ActionContent>
               </c:Setting>
+            </c:SettingExpander.Header>
+            <StackPanel>
               <c:Setting
-                Description="{helpers:I18N Code='AudioEnhancement.Taskbar.WheelVolume.ShiftMultiplier.Desc'}"
-                Header="{helpers:I18N Code='AudioEnhancement.Taskbar.WheelVolume.ShiftMultiplier'}"
+                Description="{helpers:I18N Code='AudioEnhancement.WheelVolume.ShiftMultiplier.Desc'}"
+                Header="{helpers:I18N Code='AudioEnhancement.WheelVolume.ShiftMultiplier'}"
                 IsEnabled="{x:Bind ViewModel.IsWheelVolumeModifierAvailable, Mode=OneWay}"
                 Style="{StaticResource ExpanderContentSettingStyle}">
                 <c:Setting.ActionContent>
@@ -89,7 +92,7 @@
                     <Slider
                       Width="160"
                       VerticalAlignment="Center"
-                      AutomationProperties.Name="{helpers:I18N Code='AudioEnhancement.Taskbar.WheelVolume.ShiftMultiplier'}"
+                      AutomationProperties.Name="{helpers:I18N Code='AudioEnhancement.WheelVolume.ShiftMultiplier'}"
                       IsThumbToolTipEnabled="False"
                       Maximum="5"
                       Minimum="2"
@@ -102,34 +105,22 @@
                   </StackPanel>
                 </c:Setting.ActionContent>
               </c:Setting>
-              <c:Setting
-                Description="{helpers:I18N Code='AudioEnhancement.Taskbar.WheelVolume.Reverse.Desc'}"
-                Header="{helpers:I18N Code='AudioEnhancement.Taskbar.WheelVolume.Reverse'}"
-                IsEnabled="{x:Bind ViewModel.IsWheelVolumeAdjustAvailable, Mode=OneWay}"
-                Style="{StaticResource ExpanderContentSettingStyle}">
-                <c:Setting.ActionContent>
-                  <ToggleSwitch
-                    FontSize="14"
-                    IsOn="{x:Bind ViewModel.ReverseWheelVolume, Mode=TwoWay}"
-                    OffContent="{helpers:I18N Code='ToggleButton.Off'}"
-                    OnContent="{helpers:I18N Code='ToggleButton.On'}" />
-                </c:Setting.ActionContent>
-              </c:Setting>
-              <c:Setting
-                Description="{helpers:I18N Code='AudioEnhancement.Taskbar.WheelVolume.MiddleClickMute.Desc'}"
-                Header="{helpers:I18N Code='AudioEnhancement.Taskbar.WheelVolume.MiddleClickMute'}"
-                IsEnabled="{x:Bind ViewModel.EnableWheelVolume, Mode=OneWay}"
-                Style="{StaticResource ExpanderContentSettingStyle}">
-                <c:Setting.ActionContent>
-                  <ToggleSwitch
-                    FontSize="14"
-                    IsOn="{x:Bind ViewModel.EnableWheelVolumeMiddleClickMute, Mode=TwoWay}"
-                    OffContent="{helpers:I18N Code='ToggleButton.Off'}"
-                    OnContent="{helpers:I18N Code='ToggleButton.On'}" />
-                </c:Setting.ActionContent>
-              </c:Setting>
             </StackPanel>
           </c:SettingExpander>
+        </c:SettingsGroup>
+        <c:SettingsGroup Header="{helpers:I18N Code='AudioEnhancement.MiddleClickMute'}">
+          <c:Setting
+            Description="{helpers:I18N Code='AudioEnhancement.MiddleClickMute.Enable.Desc'}"
+            Header="{helpers:I18N Code='AudioEnhancement.MiddleClickMute.Enable'}"
+            Icon="{x:Bind m:FontIconSymbol.Mute}">
+            <c:Setting.ActionContent>
+              <ToggleSwitch
+                FontSize="14"
+                IsOn="{x:Bind ViewModel.EnableMiddleClickMute, Mode=TwoWay}"
+                OffContent="{helpers:I18N Code='ToggleButton.Off'}"
+                OnContent="{helpers:I18N Code='ToggleButton.On'}" />
+            </c:Setting.ActionContent>
+          </c:Setting>
         </c:SettingsGroup>
       </StackPanel>
     </c:SettingsPageControl.ModuleContent>
