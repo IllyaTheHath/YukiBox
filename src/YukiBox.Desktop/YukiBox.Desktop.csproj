@@ -66,6 +66,14 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\YukiBox.Core\YukiBox.Core.csproj" />
+    <ProjectReference Include="..\YukiBox.Platform.Abstractions\YukiBox.Platform.Abstractions.csproj" />
+    <ProjectReference Include="..\YukiBox.Platform.Windows\YukiBox.Platform.Windows.csproj" />
+    <ProjectReference Include="..\YukiBox.UI\YukiBox.UI.csproj" />
+    <ProjectReference Include="..\YukiBox.UI.WinUI\YukiBox.UI.WinUI.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
     <Compile Update="Properties\Strings.Designer.cs">
       <DesignTime>True</DesignTime>
       <AutoGen>True</AutoGen>

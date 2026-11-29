@@ -3,9 +3,14 @@
     <Platform Name="ARM64" />
     <Platform Name="x64" />
   </Configurations>
+  <Project Path="src/YukiBox.Core/YukiBox.Core.csproj" />
   <Project Path="src/YukiBox.Desktop/YukiBox.Desktop.csproj">
     <Platform Solution="*|ARM64" Project="ARM64" />
     <Platform Solution="*|x64" Project="x64" />
     <Deploy />
   </Project>
+  <Project Path="src/YukiBox.Platform.Abstractions/YukiBox.Platform.Abstractions.csproj" />
+  <Project Path="src/YukiBox.Platform.Windows/YukiBox.Platform.Windows.csproj" />
+  <Project Path="src/YukiBox.UI/YukiBox.UI.csproj" />
+  <Project Path="src/YukiBox.UI.WinUI/YukiBox.UI.WinUI.csproj" />
 </Solution>
