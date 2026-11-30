@@ -1,13 +1,13 @@
 ﻿using CommunityToolkit.Mvvm.DependencyInjection;
 
 using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.Logging;
-using Microsoft.Extensions.Logging.Abstractions;
+using Microsoft.Extensions.Hosting;
 
 using YukiBox.Desktop.Contracts.Services;
 using YukiBox.Desktop.Contracts.Views;
 using YukiBox.Desktop.Helpers;
 using YukiBox.Desktop.Hooks;
+using YukiBox.Desktop.Hosting;
 using YukiBox.Desktop.Services;
 using YukiBox.Desktop.ViewModels;
 using YukiBox.Desktop.Views;
@@ -27,7 +27,7 @@ public class AppStartup
 
     private IShellWindow _shellWindow;
 
-    private IServiceProvider _services;
+    private IHost _host;
 
     private AppStartup()
     {
@@ -35,12 +35,14 @@ public class AppStartup
 
     public void Initialize()
     {
-        _services = ConfigureServices();
-        Ioc.Default.ConfigureServices(_services);
+        _host = BuildHost();
+        Ioc.Default.ConfigureServices(_host.Services);
     }
 
-    public void OnStartup()
+    public async Task OnStartupAsync()
     {
+        await _host.StartAsync();
+
         ConfigurePages();
 
         I18NSource.Instance.Initialize();
@@ -51,11 +53,14 @@ public class AppStartup
         HooksHelper.Instance.Initialize();
     }
 
-    public void OnExit()
+    public async Task OnExitAsync()
     {
         _trayIconService?.Dispose();
 
         HooksHelper.Instance.Dispose();
+
+        await _host.StopAsync();
+        _host.Dispose();
     }
 
     public void ShowShellWindow()
@@ -76,18 +81,31 @@ public class AppStartup
         }
     }
 
-    public void Exit()
+    public async Task ExitAsync()
     {
-        App.Exit();
+        await App.ExitAsync();
     }
 
-    private static IServiceProvider ConfigureServices()
+    private static IHost BuildHost()
     {
-        var services = new ServiceCollection();
+        // No default configuration sources or logging providers: the app reads no config files
+        HostApplicationBuilder builder = Host.CreateApplicationBuilder(new HostApplicationBuilderSettings()
+        {
+            DisableDefaults = true,
+            ContentRootPath = AppContext.BaseDirectory
+        });
 
-        // Discards log output until the generic host provides logging
-        services.AddSingleton(typeof(ILogger<>), typeof(NullLogger<>));
+        // The last registration wins, so this replaces the default ConsoleLifetime
+        builder.Services.AddSingleton<IHostLifetime, AppHostLifetime>();
 
+        ConfigureServices(builder.Services);
+
+        IHost host = builder.Build();
+        return host;
+    }
+
+    private static void ConfigureServices(IServiceCollection services)
+    {
         // Configure Platform
         services.AddPlatformWindows();
 
@@ -113,9 +131,6 @@ public class AppStartup
 
         services.AddSingleton<SettingView>();
         services.AddSingleton<SettingViewModel>();
-
-        ServiceProvider serviceProvider = services.BuildServiceProvider();
-        return serviceProvider;
     }
 
     private void ConfigurePages()

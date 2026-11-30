@@ -37,7 +37,7 @@ public class SettingViewModel : ViewModelBase
 
     private ICommand _appExitCommand;
 
-    public ICommand AppExitCommand => _appExitCommand ??= new RelayCommand(ExitApp);
+    public ICommand AppExitCommand => _appExitCommand ??= new AsyncRelayCommand(ExitAppAsync);
 
     private readonly IContentDialogService _contentDialogService;
 
@@ -56,9 +56,9 @@ public class SettingViewModel : ViewModelBase
         await _contentDialogService.ShowAsync(App.AppDisplayName, I18NSource.Instance["System.Restart"], I18NSource.Instance["MsgBox.Ok"]);
     }
 
-    private void ExitApp()
+    private async Task ExitAppAsync()
     {
-        App.Exit();
+        await App.ExitAsync();
     }
 
     private async Task<bool> GetEnableStartUpAsync()

@@ -47,10 +47,7 @@ public class TrayIconService : ITrayIconService
         {
             Icon = new SymbolIcon(Symbol.Cancel),
             Text = I18NSource.Instance["TrayIcon.Exit"],
-            Command = new RelayCommand(() =>
-            {
-                AppStartup.Instance.Exit();
-            })
+            Command = new AsyncRelayCommand(AppStartup.Instance.ExitAsync)
             // ToolTip = I18N["TrayIcon.Exit.Tooltip"]
         };
 

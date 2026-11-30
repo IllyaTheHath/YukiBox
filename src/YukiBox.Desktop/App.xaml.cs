@@ -1,6 +1,9 @@
 ﻿using System.Diagnostics;
 using System.Reflection;
 
+using CommunityToolkit.Mvvm.DependencyInjection;
+
+using Microsoft.Extensions.Logging;
 using Microsoft.UI.Xaml;
 using Microsoft.Windows.AppLifecycle;
 
@@ -36,21 +39,43 @@ public partial class App : Application
     }
 
     /// <summary>
-    /// Override App Exit
+    /// Stops the app's services and the host, then exits the application.
     /// </summary>
-    public static new void Exit()
+    public static async Task ExitAsync()
     {
+        if (Exiting)
+        {
+            return;
+        }
+
         Exiting = true;
-
-        AppStartup.Instance.OnExit();
-
-        App.Current.Exit();
+        try
+        {
+            await AppStartup.Instance.OnExitAsync();
+        }
+        catch (Exception ex)
+        {
+            Ioc.Default.GetRequiredService<ILogger<App>>().LogError(ex, "Failed to shut down cleanly");
+        }
+        finally
+        {
+            App.Current.Exit();
+        }
     }
 
-    protected override void OnLaunched(LaunchActivatedEventArgs args)
+    protected override async void OnLaunched(LaunchActivatedEventArgs args)
     {
         base.OnLaunched(args);
 
-        AppStartup.Instance.OnStartup();
+        try
+        {
+            await AppStartup.Instance.OnStartupAsync();
+        }
+        catch (Exception ex)
+        {
+            // Exit rather than leave a half-started tray app running
+            Ioc.Default.GetRequiredService<ILogger<App>>().LogCritical(ex, "Failed to start");
+            await ExitAsync();
+        }
     }
 }
