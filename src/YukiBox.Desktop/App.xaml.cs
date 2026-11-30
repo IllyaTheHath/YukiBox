@@ -1,9 +1,9 @@
-﻿using System.Diagnostics;
-using System.Reflection;
+﻿using System.Reflection;
 
 using CommunityToolkit.Mvvm.DependencyInjection;
 
 using Microsoft.Extensions.Logging;
+using Microsoft.UI.Dispatching;
 using Microsoft.UI.Xaml;
 using Microsoft.Windows.AppLifecycle;
 
@@ -24,15 +24,6 @@ public partial class App : Application
 
     public App()
     {
-        AppActivationArguments appArgs = AppInstance.GetCurrent().GetActivatedEventArgs();
-        AppInstance instance = AppInstance.FindOrRegisterForKey(AppUuid);
-        if (!instance.IsCurrent)
-        {
-            instance.RedirectActivationToAsync(appArgs).GetResults();
-            Process.GetCurrentProcess().Kill();
-            return;
-        }
-
         InitializeComponent();
 
         AppStartup.Instance.Initialize();
@@ -69,13 +60,35 @@ public partial class App : Application
 
         try
         {
+            // Only one instance runs: a later launch hands its activation to the running instance and exits
+            AppInstance mainInstance = AppInstance.FindOrRegisterForKey(AppUuid);
+            if (!mainInstance.IsCurrent)
+            {
+                await mainInstance.RedirectActivationToAsync(AppInstance.GetCurrent().GetActivatedEventArgs());
+                Exit();
+                return;
+            }
+
             await AppStartup.Instance.OnStartupAsync();
+
+            // Redirected activations arrive on a background thread
+            DispatcherQueue dispatcherQueue = DispatcherQueue.GetForCurrentThread();
+            mainInstance.Activated += (_, _) => dispatcherQueue.TryEnqueue(ShowShellWindowIfRunning);
         }
         catch (Exception ex)
         {
             // Exit rather than leave a half-started tray app running
             Ioc.Default.GetRequiredService<ILogger<App>>().LogCritical(ex, "Failed to start");
             await ExitAsync();
+        }
+    }
+
+    private static void ShowShellWindowIfRunning()
+    {
+        // An activation can arrive while the app is shutting down
+        if (!Exiting)
+        {
+            AppStartup.Instance.ShowShellWindow();
         }
     }
 }
