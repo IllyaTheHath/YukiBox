@@ -88,7 +88,7 @@ public class WheelVolumeHookHelper : HookHelperBase
                 int keyPresses = GetCurrentVolumeStep() / VolumeKeyStep;
                 for (int i = 0; i < keyPresses; i++)
                 {
-                    AudioDeviceHelper.StepSystemVolume(up, true);
+                    AudioDeviceHelper.StepSystemVolume(up);
                 }
             }
 
@@ -101,7 +101,7 @@ public class WheelVolumeHookHelper : HookHelperBase
         bool shouldAction = IsMiddleClickMuteEnabled && IsPointOverTaskbar(e.MouseInfo.pt);
         if (shouldAction)
         {
-            AudioDeviceHelper.Mute(true);
+            AudioDeviceHelper.Mute();
             e.Handled = true;
         }
 

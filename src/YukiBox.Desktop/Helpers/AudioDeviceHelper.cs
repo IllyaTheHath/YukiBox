@@ -1,7 +1,5 @@
 ﻿using System.Runtime.InteropServices;
 
-using NAudio.CoreAudioApi;
-
 using Windows.Win32;
 using Windows.Win32.UI.Input.KeyboardAndMouse;
 
@@ -9,67 +7,14 @@ namespace YukiBox.Desktop.Helpers;
 
 public static class AudioDeviceHelper
 {
-    public static int GetSystemVolume()
+    public static void StepSystemVolume(bool up)
     {
-        int volume = -1;
-        using var enumerator = new MMDeviceEnumerator();
-
-        MMDeviceCollection speakDevices = enumerator.EnumerateAudioEndPoints(DataFlow.Render, DeviceState.Active);
-        if (speakDevices.Count > 0)
-        {
-            MMDevice device = speakDevices.FirstOrDefault();
-            if (device is not null)
-            {
-                volume = (int)(device.AudioEndpointVolume.MasterVolumeLevelScalar * 100);
-            }
-        }
-        return volume;
+        StepSystemVolumeWin32Input(up);
     }
 
-    public static void StepSystemVolume(bool up, bool useWin32Input = true)
+    public static void Mute()
     {
-        if (useWin32Input)
-        {
-            StepSystemVolumeWin32Input(up);
-        }
-        else
-        {
-            StepSystemVolumeNAudio(up);
-        }
-    }
-
-    public static void Mute(bool useWin32Input = true)
-    {
-        if (useWin32Input)
-        {
-            MuteWin32();
-        }
-        else
-        {
-            MuteNAudio();
-        }
-    }
-
-    private static void StepSystemVolumeNAudio(bool up)
-    {
-        using var enumerator = new MMDeviceEnumerator();
-
-        MMDeviceCollection speakDevices = enumerator.EnumerateAudioEndPoints(DataFlow.Render, DeviceState.Active);
-        if (speakDevices.Count > 0)
-        {
-            MMDevice device = speakDevices.FirstOrDefault();
-            if (device is not null)
-            {
-                if (up)
-                {
-                    device.AudioEndpointVolume.VolumeStepUp();
-                }
-                else
-                {
-                    device.AudioEndpointVolume.VolumeStepDown();
-                }
-            }
-        }
+        MuteWin32();
     }
 
     private static void StepSystemVolumeWin32Input(bool up)
@@ -96,21 +41,6 @@ public static class AudioDeviceHelper
         Span<INPUT> kInputSpan = kInputs;
 
         PInvoke.SendInput(kInputSpan, Marshal.SizeOf(typeof(INPUT)));
-    }
-
-    private static void MuteNAudio()
-    {
-        using var enumerator = new MMDeviceEnumerator();
-
-        MMDeviceCollection speakDevices = enumerator.EnumerateAudioEndPoints(DataFlow.Render, DeviceState.Active);
-        if (speakDevices.Count > 0)
-        {
-            MMDevice device = speakDevices.FirstOrDefault();
-            if (device is not null)
-            {
-                device.AudioEndpointVolume.Mute = true;
-            }
-        }
     }
 
     private static void MuteWin32()
