@@ -1,11 +1,6 @@
 ﻿using Microsoft.UI;
 using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
-using Microsoft.Win32.SafeHandles;
-
-using Windows.Win32;
-using Windows.Win32.Foundation;
-using Windows.Win32.UI.WindowsAndMessaging;
 
 namespace YukiBox.Desktop.Interop;
 
@@ -44,14 +39,5 @@ public static class WindowExtensions
         {
             appWindow.Hide();
         }
-    }
-
-    public static void SetIcon(this Window window, string icon)
-    {
-        nint hwnd = WinRT.Interop.WindowNative.GetWindowHandle(window);
-        SafeFileHandle hIcon = PInvoke.LoadImage(null, icon, GDI_IMAGE_TYPE.IMAGE_ICON,
-            16, 16,
-            IMAGE_FLAGS.LR_LOADFROMFILE);
-        PInvoke.SendMessage(new HWND(hwnd), PInvoke.WM_SETICON, PInvoke.ICON_SMALL, hIcon.DangerousGetHandle());
     }
 }

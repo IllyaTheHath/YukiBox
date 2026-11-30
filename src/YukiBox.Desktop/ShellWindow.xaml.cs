@@ -25,9 +25,6 @@ public partial class ShellWindow : Window, IShellWindow
         InitializeComponent();
         navigationView.DataContext = ViewModel;
 
-        // WinUI 3 doesn't provide API to change window icon, so using Win32 API here
-        //SetIcon(@"Assets\Images\logo.ico");
-
         AppWindow appWindow = this.GetAppWindow();
         appWindow.TitleBar.ExtendsContentIntoTitleBar = true;
         SetTitleBar(appTitleBar);

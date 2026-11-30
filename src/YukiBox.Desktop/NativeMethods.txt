@@ -1,18 +1,14 @@
 ﻿CallNextHookEx
-DestroyIcon
 GetAncestor
 GetAsyncKeyState
 GetClassName
 GetModuleHandle
-LoadImage
 SendInput
-SendMessage
 SetWindowsHookEx
 WindowFromPoint
 
 MSLLHOOKSTRUCT
 
-ICON_SMALL
 HC_ACTION
 WM_LBUTTONDOWN
 WM_LBUTTONUP
@@ -22,5 +18,4 @@ WM_MBUTTONDOWN
 WM_MBUTTONUP
 WM_MOUSEMOVE
 WM_MOUSEWHEEL
-WM_SETICON
 WHEEL_DELTA
