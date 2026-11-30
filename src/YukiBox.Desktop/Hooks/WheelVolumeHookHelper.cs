@@ -1,21 +1,12 @@
-﻿using System.Drawing;
-
-using Windows.Win32;
-using Windows.Win32.Foundation;
-using Windows.Win32.UI.Input.KeyboardAndMouse;
-using Windows.Win32.UI.WindowsAndMessaging;
-
-using YukiBox.Desktop.Helpers;
+﻿using YukiBox.Desktop.Helpers;
+using YukiBox.Platform.Abstractions.Audio;
+using YukiBox.Platform.Abstractions.Input;
+using YukiBox.Platform.Abstractions.Shell;
 
 namespace YukiBox.Desktop.Hooks;
 
 public class WheelVolumeHookHelper : HookHelperBase
 {
-    private const string TaskbarClassName = "Shell_TrayWnd";
-    private const string SecondaryTaskbarClassName = "Shell_SecondaryTrayWnd";
-    // Windows changes the volume by 2% for each volume key press
-    private const int VolumeKeyStep = 2;
-
     private bool _isWheelVolumeEnabled;
 
     public bool IsWheelVolumeEnabled
@@ -48,7 +39,21 @@ public class WheelVolumeHookHelper : HookHelperBase
         }
     }
 
+    private readonly IGlobalMouseInput _mouseInput;
+    private readonly ITaskbarDetector _taskbarDetector;
+    private readonly IVolumeController _volumeController;
+
     private bool _isMiddleButtonDownHandled;
+
+    public WheelVolumeHookHelper(
+        IGlobalMouseInput mouseInput,
+        ITaskbarDetector taskbarDetector,
+        IVolumeController volumeController)
+    {
+        _mouseInput = mouseInput;
+        _taskbarDetector = taskbarDetector;
+        _volumeController = volumeController;
+    }
 
     public override void Initialize()
     {
@@ -62,33 +67,37 @@ public class WheelVolumeHookHelper : HookHelperBase
 
     protected override void OnEnabled()
     {
-        HooksHelper.Instance.MouseHook.MouseWheel += MouseWheel;
-        HooksHelper.Instance.MouseHook.MiddleButtonDown += MouseMiddleButtonDown;
-        HooksHelper.Instance.MouseHook.MiddleButtonUp += MouseMiddleButtonUp;
+        _mouseInput.WheelScrolled += MouseWheel;
+        _mouseInput.MiddleButtonPressed += MouseMiddleButtonDown;
+        _mouseInput.MiddleButtonReleased += MouseMiddleButtonUp;
     }
 
     protected override void OnDisabled()
     {
-        HooksHelper.Instance.MouseHook.MouseWheel -= MouseWheel;
-        HooksHelper.Instance.MouseHook.MiddleButtonDown -= MouseMiddleButtonDown;
-        HooksHelper.Instance.MouseHook.MiddleButtonUp -= MouseMiddleButtonUp;
+        _mouseInput.WheelScrolled -= MouseWheel;
+        _mouseInput.MiddleButtonPressed -= MouseMiddleButtonDown;
+        _mouseInput.MiddleButtonReleased -= MouseMiddleButtonUp;
         _isMiddleButtonDownHandled = false;
     }
 
-    private void MouseWheel(object sender, MouseHookEventArgs e)
+    private void MouseWheel(object sender, MouseInputEventArgs e)
     {
-        bool shouldAction = IsWheelVolumeEnabled && IsPointOverTaskbar(e.MouseInfo.pt);
+        bool shouldAction = IsWheelVolumeEnabled && _taskbarDetector.IsPointOverTaskbar(e.Position);
         if (shouldAction)
         {
             // Treat each event as at most one notch so wheel acceleration from the driver cannot jump the volume
-            bool isFullNotch = e.WheelDelta >= PInvoke.WHEEL_DELTA || e.WheelDelta <= -PInvoke.WHEEL_DELTA;
+            bool isFullNotch = Math.Abs(e.WheelNotches) >= 1;
             if (isFullNotch)
             {
-                bool up = (e.WheelDelta > 0) != IsReversed;
-                int keyPresses = GetCurrentVolumeStep() / VolumeKeyStep;
-                for (int i = 0; i < keyPresses; i++)
+                bool up = (e.WheelNotches > 0) != IsReversed;
+                int step = GetCurrentVolumeStep(e.Modifiers);
+                if (up)
                 {
-                    AudioDeviceHelper.StepSystemVolume(up);
+                    _volumeController.IncreaseVolume(step);
+                }
+                else
+                {
+                    _volumeController.DecreaseVolume(step);
                 }
             }
 
@@ -96,19 +105,19 @@ public class WheelVolumeHookHelper : HookHelperBase
         }
     }
 
-    private void MouseMiddleButtonDown(object sender, MouseHookEventArgs e)
+    private void MouseMiddleButtonDown(object sender, MouseInputEventArgs e)
     {
-        bool shouldAction = IsMiddleClickMuteEnabled && IsPointOverTaskbar(e.MouseInfo.pt);
+        bool shouldAction = IsMiddleClickMuteEnabled && _taskbarDetector.IsPointOverTaskbar(e.Position);
         if (shouldAction)
         {
-            AudioDeviceHelper.Mute();
+            _volumeController.ToggleMute();
             e.Handled = true;
         }
 
         _isMiddleButtonDownHandled = shouldAction;
     }
 
-    private void MouseMiddleButtonUp(object sender, MouseHookEventArgs e)
+    private void MouseMiddleButtonUp(object sender, MouseInputEventArgs e)
     {
         // Swallow the matching button up as well, otherwise the taskbar may still treat it as a middle click
         if (_isMiddleButtonDownHandled)
@@ -118,52 +127,29 @@ public class WheelVolumeHookHelper : HookHelperBase
         }
     }
 
-    private bool IsPointOverTaskbar(Point point)
-    {
-        HWND hwnd = PInvoke.WindowFromPoint(point);
-        if (hwnd == HWND.Null)
-        {
-            return false;
-        }
-
-        HWND rootHwnd = PInvoke.GetAncestor(hwnd, GET_ANCESTOR_FLAGS.GA_ROOT);
-        Span<char> buffer = stackalloc char[256];
-        int length = PInvoke.GetClassName(rootHwnd, buffer);
-        string className = new(buffer[..length]);
-        bool isTaskbar = className is TaskbarClassName or SecondaryTaskbarClassName;
-        return isTaskbar;
-    }
-
     private void UpdateIsEnabled()
     {
         IsEnabled = IsWheelVolumeEnabled || IsMiddleClickMuteEnabled;
     }
 
-    private int GetCurrentVolumeStep()
+    private int GetCurrentVolumeStep(ModifierKeys modifiers)
     {
         if (!IsModifierEnabled)
         {
             return VolumeStep;
         }
 
-        if (IsKeyDown(VIRTUAL_KEY.VK_CONTROL))
+        if (modifiers.HasFlag(ModifierKeys.Control))
         {
-            return VolumeKeyStep;
+            return _volumeController.MinimumStep;
         }
 
-        if (IsKeyDown(VIRTUAL_KEY.VK_SHIFT))
+        if (modifiers.HasFlag(ModifierKeys.Shift))
         {
             int fastStep = VolumeStep * ShiftMultiplier;
             return fastStep;
         }
 
         return VolumeStep;
-    }
-
-    private bool IsKeyDown(VIRTUAL_KEY key)
-    {
-        short state = PInvoke.GetAsyncKeyState((int)key);
-        bool isDown = (state & 0x8000) != 0;
-        return isDown;
     }
 }

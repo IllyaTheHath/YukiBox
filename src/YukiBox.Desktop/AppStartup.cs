@@ -1,6 +1,8 @@
 ﻿using CommunityToolkit.Mvvm.DependencyInjection;
 
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Logging.Abstractions;
 
 using YukiBox.Desktop.Contracts.Services;
 using YukiBox.Desktop.Contracts.Views;
@@ -9,6 +11,7 @@ using YukiBox.Desktop.Hooks;
 using YukiBox.Desktop.Services;
 using YukiBox.Desktop.ViewModels;
 using YukiBox.Desktop.Views;
+using YukiBox.Platform.Windows;
 
 namespace YukiBox.Desktop;
 
@@ -81,6 +84,12 @@ public class AppStartup
     private static IServiceProvider ConfigureServices()
     {
         var services = new ServiceCollection();
+
+        // Discards log output until the generic host provides logging
+        services.AddSingleton(typeof(ILogger<>), typeof(NullLogger<>));
+
+        // Configure Platform
+        services.AddPlatformWindows();
 
         // Configure Services
         services.AddSingleton<IPageService, PageService>();
