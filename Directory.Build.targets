@@ -1,5 +1,15 @@
 ﻿<Project>
 
+  <!--
+    Referenced projects are libraries: build them as AnyCPU instead of inheriting the entry project's Platform.
+    This matches what a solution build passes, so both requests share one build instead of racing on the same output.
+  -->
+  <ItemDefinitionGroup>
+    <ProjectReference>
+      <SetPlatform>Platform=AnyCPU</SetPlatform>
+    </ProjectReference>
+  </ItemDefinitionGroup>
+
   <!-- Test projects: *.Tests -->
   <PropertyGroup Condition="$(MSBuildProjectName.EndsWith('.Tests'))">
     <IsPackable>false</IsPackable>
