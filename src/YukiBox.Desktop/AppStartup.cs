@@ -2,6 +2,7 @@
 
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
+using Microsoft.Extensions.Logging;
 
 using YukiBox.Desktop.Contracts.Services;
 using YukiBox.Desktop.Contracts.Views;
@@ -97,6 +98,9 @@ public class AppStartup
 
         // The last registration wins, so this replaces the default ConsoleLifetime
         builder.Services.AddSingleton<IHostLifetime, AppHostLifetime>();
+
+        // Writes to the debugger output window, only while a debugger is attached
+        builder.Logging.AddDebug();
 
         ConfigureServices(builder.Services);
 
