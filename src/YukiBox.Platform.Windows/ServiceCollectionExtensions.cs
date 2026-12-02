@@ -19,7 +19,10 @@ public static class ServiceCollectionExtensions
     /// </summary>
     public static IServiceCollection AddPlatformWindows(this IServiceCollection services)
     {
-        services.AddSingleton<IGlobalMouseInput, GlobalMouseInput>();
+        // One instance serves the input events and runs the hook thread for the lifetime of the host
+        services.AddSingleton<GlobalMouseInput>();
+        services.AddSingleton<IGlobalMouseInput>(static serviceProvider => serviceProvider.GetRequiredService<GlobalMouseInput>());
+        services.AddHostedService(static serviceProvider => serviceProvider.GetRequiredService<GlobalMouseInput>());
         services.AddSingleton<ITaskbarDetector, TaskbarDetector>();
         services.AddSingleton<IVolumeController, VolumeController>();
         return services;

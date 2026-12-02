@@ -1,8 +1,10 @@
 ﻿using System.ComponentModel;
 using System.Runtime.InteropServices;
 
+using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 
+using Windows.System;
 using Windows.Win32;
 using Windows.Win32.Foundation;
 using Windows.Win32.UI.Input.KeyboardAndMouse;
@@ -13,51 +15,68 @@ using YukiBox.Platform.Abstractions.Input;
 namespace YukiBox.Platform.Windows.Input;
 
 // Uses a low-level mouse hook, installed only while there are handlers.
-// The hook calls back on the thread that installed it, so until the hook gets its own thread,
-// handlers must be added on a thread that pumps messages.
-internal sealed class GlobalMouseInput : IGlobalMouseInput, IDisposable
+// The system calls a low-level hook procedure on the thread that installed the hook, and only while that thread
+// is retrieving messages. The hook is installed, called back and removed on a dedicated DispatcherQueue thread
+// that runs from construction to host stop, so handlers are never delayed by work on the UI thread.
+// All state is read and written only on that thread: handler changes are queued to it, so no locks are needed.
+internal sealed class GlobalMouseInput : IGlobalMouseInput, IHostedService
 {
     public event EventHandler<MouseInputEventArgs>? WheelScrolled
     {
-        add => AddHandler(ref _wheelScrolled, value);
-        remove => RemoveHandler(ref _wheelScrolled, value);
+        add => ChangeHandlers(() => _wheelScrolled += value);
+        remove => ChangeHandlers(() => _wheelScrolled -= value);
     }
 
     public event EventHandler<MouseInputEventArgs>? MiddleButtonPressed
     {
-        add => AddHandler(ref _middleButtonPressed, value);
-        remove => RemoveHandler(ref _middleButtonPressed, value);
+        add => ChangeHandlers(() => _middleButtonPressed += value);
+        remove => ChangeHandlers(() => _middleButtonPressed -= value);
     }
 
     public event EventHandler<MouseInputEventArgs>? MiddleButtonReleased
     {
-        add => AddHandler(ref _middleButtonReleased, value);
-        remove => RemoveHandler(ref _middleButtonReleased, value);
+        add => ChangeHandlers(() => _middleButtonReleased += value);
+        remove => ChangeHandlers(() => _middleButtonReleased -= value);
     }
 
     private readonly ILogger<GlobalMouseInput> _logger;
     private readonly HOOKPROC _hookProc;
+    // Its dispatcher queue runs the message loop the hook needs
+    private readonly DispatcherQueueController _hookThread;
 
-    private readonly Lock _lock = new();
-    private UnhookWindowsHookExSafeHandle? _hook;
-
+    // Read and written only on the hook thread
     private EventHandler<MouseInputEventArgs>? _wheelScrolled;
     private EventHandler<MouseInputEventArgs>? _middleButtonPressed;
     private EventHandler<MouseInputEventArgs>? _middleButtonReleased;
+    private UnhookWindowsHookExSafeHandle? _hook;
+    private bool _isStopped;
 
     public GlobalMouseInput(ILogger<GlobalMouseInput> logger)
     {
         _logger = logger;
         // Kept for the lifetime of this object, so the native callback never outlives its delegate
         _hookProc = MouseProc;
+        // Created here rather than in StartAsync, so handlers added before the host starts are not lost
+        _hookThread = DispatcherQueueController.CreateOnDedicatedThread();
+        _hookThread.DispatcherQueue.TryEnqueue(static () => Thread.CurrentThread.Name = "Global mouse input");
     }
 
-    public void Dispose()
+    public Task StartAsync(CancellationToken cancellationToken)
     {
-        lock (_lock)
+        return Task.CompletedTask;
+    }
+
+    public async Task StopAsync(CancellationToken cancellationToken)
+    {
+        // Removes the hook on the thread that installed it, then ends the thread
+        TaskCompletionSource stopped = new(TaskCreationOptions.RunContinuationsAsynchronously);
+        _hookThread.DispatcherQueue.TryEnqueue(() =>
         {
-            UninstallHook();
-        }
+            StopListening();
+            stopped.SetResult();
+        });
+        await stopped.Task.WaitAsync(cancellationToken);
+        await _hookThread.ShutdownQueueAsync().AsTask(cancellationToken);
     }
 
     private static MouseInputEventArgs CreateEventArgs(uint message, LPARAM lParam)
@@ -99,28 +118,22 @@ internal sealed class GlobalMouseInput : IGlobalMouseInput, IDisposable
         return isDown;
     }
 
-    private void AddHandler(ref EventHandler<MouseInputEventArgs>? handlers, EventHandler<MouseInputEventArgs>? value)
+    private void ChangeHandlers(Action change)
     {
-        lock (_lock)
+        // Changes queued after the host stops are dropped
+        _hookThread.DispatcherQueue.TryEnqueue(() =>
         {
-            handlers += value;
+            change();
             UpdateHook();
-        }
-    }
-
-    private void RemoveHandler(ref EventHandler<MouseInputEventArgs>? handlers, EventHandler<MouseInputEventArgs>? value)
-    {
-        lock (_lock)
-        {
-            handlers -= value;
-            UpdateHook();
-        }
+        });
     }
 
     private void UpdateHook()
     {
         bool hasHandlers = _wheelScrolled is not null || _middleButtonPressed is not null || _middleButtonReleased is not null;
-        if (hasHandlers && _hook is null)
+
+        // A handler change queued after StopListening must not install the hook again
+        if (hasHandlers && _hook is null && !_isStopped)
         {
             InstallHook();
         }
@@ -128,6 +141,12 @@ internal sealed class GlobalMouseInput : IGlobalMouseInput, IDisposable
         {
             UninstallHook();
         }
+    }
+
+    private void StopListening()
+    {
+        _isStopped = true;
+        UninstallHook();
     }
 
     private void InstallHook()
@@ -139,7 +158,9 @@ internal sealed class GlobalMouseInput : IGlobalMouseInput, IDisposable
         {
             int error = Marshal.GetLastPInvokeError();
             hook.Dispose();
-            throw new Win32Exception(error);
+            // No caller is waiting on the hook thread, so log it; the next handler change tries again
+            _logger.LogError(new Win32Exception(error), "Failed to install the mouse hook");
+            return;
         }
 
         _hook = hook;
